@@ -1,0 +1,318 @@
+:root {
+    --primary: #e63946;
+    --secondary: #1d3557;
+    --light: #f1faee;
+    --dark: #0f1c2e;
+    --accent: #457b9d;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--dark);
+    color: var(--light);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+    margin: 2rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #a8b2d1;
+}
+
+input,
+select {
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(230, 57, 70, 0.2);
+}
+
+select option {
+    background-color: var(--dark);
+    color: var(--light);
+}
+
+button {
+    grid-column: 1 / -1;
+    padding: 1rem;
+    margin-top: 1rem;
+    background: linear-gradient(135deg, var(--primary), #d62828);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+}
+
+#result {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    text-align: center;
+    display: none;
+}
+
+#result h2 {
+    color: var(--light);
+}
+
+/* GAUGE STYLES */
+.gauge-wrapper {
+    position: relative;
+    width: 300px;
+    height: 150px;
+    /* Half circle */
+    margin: 0 auto 2rem auto;
+    overflow: hidden;
+}
+
+.gauge-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    /* Full circle height relative */
+    background: transparent;
+    border-radius: 50%;
+    transform: rotate(0deg);
+    /* Initial rotation adjustment if needed */
+}
+
+/* Background arc */
+.gauge-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(from 270deg,
+            #4caf50 0deg,
+            /* Green start */
+            #4caf50 36deg,
+            /* Green end (20% of 180deg = 36deg) */
+            #ff9800 36deg,
+            /* Orange start */
+            #ff9800 108deg,
+            /* Orange end (60% of 180 = 108deg) */
+            #f44336 108deg,
+            /* Red start */
+            #f44336 180deg,
+            /* Red end */
+            transparent 180deg);
+    z-index: 1;
+}
+
+/* Semi-circle mask to show only top half? 
+   Actually conic gradient usually starts at top (0deg). 
+   Let's use a simpler approach: A rotating element inside a clipping mask. 
+   Or: Conic gradient for the background "rainbow", and a needle. 
+   
+   Better simple approach for "Solid Fill Gauge":
+   Two nested circles. The outer one has the gradient. 
+   Wait, the user wants a "speedometer". 
+   
+   Let's do a simple arch with a needle.
+   CSS Gauge is easiest with a mask center.
+*/
+
+.gauge-container {
+    /* Reset */
+    width: 300px;
+    height: 150px;
+    border-top-left-radius: 150px;
+    border-top-right-radius: 150px;
+    background: #444;
+    /* Fallback */
+    position: relative;
+    overflow: hidden;
+}
+
+.gauge-bg {
+    /* The colorful arc */
+    position: absolute;
+    top: 100%;
+    /* Pivot point bottom center */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    transform-origin: center top;
+    z-index: 1;
+}
+
+/* Re-implementing with CSS variable for rotation */
+.gauge-wrapper {
+    width: 300px;
+    height: 150px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.gauge-arc {
+    width: 300px;
+    height: 150px;
+    border-top-left-radius: 150px;
+    border-top-right-radius: 150px;
+    background: conic-gradient(from 270deg at 50% 100%,
+            #4caf50 0deg,
+            #4caf50 36deg,
+            #ff9800 36deg,
+            #ff9800 108deg,
+            #f44336 108deg,
+            #f44336 180deg,
+            transparent 180deg);
+}
+
+.gauge-cover {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    /* Inner cutout */
+    height: 120px;
+    background: var(--dark);
+    /* Matches body background */
+    border-top-left-radius: 120px;
+    border-top-right-radius: 120px;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.gauge-needle {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    height: 140px;
+    /* Length of needle */
+    background: white;
+    border-radius: 2px;
+    transform-origin: bottom center;
+    transform: rotate(-90deg);
+    /* Start point (0%) */
+    z-index: 3;
+    transition: transform 1s ease-out;
+}
+
+.gauge-dot {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    z-index: 4;
+}
+
+#score-text {
+    font-size: 3rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 10px;
+}
+
+/* Labels */
+.gauge-labels {
+    display: flex;
+    justify-content: space-between;
+    width: 300px;
+    margin: 5px auto;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+/* SHAP Legend */
+.shap-legend {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: #ccc;
+    line-height: 1.6;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 8px;
+    display: inline-block;
+    text-align: left;
+}
+
+.red-box {
+    color: #ff0051;
+    font-size: 1.2rem;
+    margin-right: 5px;
+}
+
+.blue-box {
+    color: #008bfb;
+    font-size: 1.2rem;
+    margin-right: 5px;
+}
+
+#shap-container {
+    margin-top: 2rem;
+    text-align: center;
+    display: none;
+}
+
+#shap-image {
+    max-width: 100%;
+    border-radius: 8px;
+    background: white;
+    padding: 10px;
+}

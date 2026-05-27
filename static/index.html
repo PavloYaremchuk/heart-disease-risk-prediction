@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Risk AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>❤️ Heart Risk Predictor</h1>
+        <form id="predictionForm">
+            <div class="form-grid">
+                <!-- Numerical Inputs -->
+                <div class="form-group">
+                    <label>Age (years)</label>
+                    <input type="number" name="age" required placeholder="e.g. 55" min="20" max="100">
+                </div>
+                <div class="form-group">
+                    <label>Resting BP (mm Hg)</label>
+                    <input type="number" name="trestbps" required placeholder="e.g. 120" min="80" max="200">
+                </div>
+                <div class="form-group">
+                    <label>Cholesterol (mg/dl)</label>
+                    <input type="number" name="chol" required placeholder="e.g. 200" min="100" max="600">
+                </div>
+                <div class="form-group">
+                    <label>Max Heart Rate</label>
+                    <input type="number" name="thalch" required placeholder="e.g. 150" min="60" max="220">
+                </div>
+                <div class="form-group">
+                    <label>Oldpeak (ST depression)</label>
+                    <input type="number" step="0.1" name="oldpeak" required placeholder="e.g. 1.0" min="0" max="10">
+                </div>
+
+                <!-- Categorical Inputs -->
+                <div class="form-group">
+                    <label>Sex</label>
+                    <select name="sex">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Chest Pain Type</label>
+                    <select name="cp">
+                        <option value="Typical Angina">Typical Angina</option>
+                        <option value="Atypical Angina">Atypical Angina</option>
+                        <option value="Non-anginal">Non-anginal Pain</option>
+                        <option value="Asymptomatic">Asymptomatic</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fasting Blood Sugar > 120?</label>
+                    <select name="fbs">
+                        <option value="false">No</option>
+                        <option value="true">Yes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Resting ECG</label>
+                    <select name="restecg">
+                        <option value="Normal">Normal</option>
+                        <option value="ST-T Abnormality">ST-T Abnormality</option>
+                        <option value="LV Hypertrophy">LV Hypertrophy</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Exercise Induced Angina?</label>
+                    <select name="exang">
+                        <option value="false">No</option>
+                        <option value="true">Yes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Slope of Peak ST</label>
+                    <select name="slope">
+                        <option value="Upsloping">Upsloping</option>
+                        <option value="Flat">Flat</option>
+                        <option value="Downsloping">Downsloping</option>
+                    </select>
+                </div>
+
+                <button type="submit">Predict Risk</button>
+            </div>
+        </form>
+
+        <div id="result">
+            <h2>Estimated Risk Score</h2>
+
+            <div class="gauge-wrapper">
+                <div class="gauge-container">
+                    <div class="gauge-bg"></div>
+                    <div class="gauge-value" id="gauge-fill"></div>
+                    <div class="gauge-needle" id="gauge-needle"></div>
+                    <div class="gauge-dot"></div>
+                    <div class="gauge-cover">
+                        <span id="score-text">0%</span>
+                    </div>
+                </div>
+                <div class="gauge-labels">
+                    <span>Low</span>
+                    <span>Moderate</span>
+                    <span>High</span>
+                </div>
+            </div>
+
+            <button id="downloadBtn" style="background: var(--secondary); margin-top: 1rem;">
+                📄 Download Medical PDF Report
+            </button>
+        </div>
+
+        <div id="shap-container">
+            <h3>Risk Factor Analysis</h3>
+            <img id="shap-image" src="" alt="SHAP Explanation">
+            <p class="shap-legend">
+                <span class="red-box">■</span> Red bars: Factors <b>increasing</b> risk<br>
+                <span class="blue-box">■</span> Blue bars: Factors <b>decreasing</b> risk
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

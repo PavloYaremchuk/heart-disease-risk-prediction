@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+scikit-learn
+joblib
+shap
+matplotlib
+numpy
+python-multipart
+fpdf2
